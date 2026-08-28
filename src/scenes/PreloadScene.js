@@ -14,6 +14,7 @@ class PreloadScene extends Game.SceneBase {
 
     var W = this.scale.width;
     var H = this.scale.height;
+    var scene = this;
 
     this.add.text(W / 2, H / 2 - 60, '正在进入仙侠世界...', {
       fontFamily: 'sans-serif',
@@ -31,9 +32,8 @@ class PreloadScene extends Game.SceneBase {
       width: 300,
       duration: 600,
       onComplete: function () {
-        this.scene.start(Game.SceneKeys.MAIN_MENU);
-      },
-      onCompleteScope: this
+        scene.scene.start(Game.SceneKeys.MAIN_MENU);
+      }
     });
   }
 }
